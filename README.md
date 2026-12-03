@@ -2,7 +2,7 @@
 
 Dead simple C# console app that allows shutting down by [Wake-on-LAN (WoL)](https://en.wikipedia.org/wiki/Wake-on-LAN) magic packet.
 
-Like an author of [that article](https://habr.com/ru/articles/816765/) (in Russian), I also wondered if it is possible to do remote shutdowns without using any other applications (as for me, I used `sudo shutdown now` via SSH), so I decided to write my own implementation in C# that does the same thing via WoL.
+Like an author of [that article](https://habr.com/ru/articles/816765/) (in Russian, [archive.org](https://web.archive.org/web/20261203182209/https://habr.com/ru/articles/816765/)), I also wondered if it is possible to perform remote shutdowns without using any other applications/methods (as for me, I used `sudo shutdown now` via SSH), so I decided to write my own implementation in C# that does the same thing via WoL.
 
 ## Build
 
@@ -21,8 +21,8 @@ It is (technically) possible to launch this app in background. On Linux, you can
 ```
 [Unit]
 Description=Shutdown-on-LAN
-Requires=network.target
-After=network.target
+Requires=network-online.target
+After=network-online.target
 
 [Service]
 User=root
@@ -34,7 +34,7 @@ Restart=on-failure
 WantedBy=multi-user.target
 ```
 
-On Windows, it should be possible by creating a service via [NSSM](https://nssm.cc/). Please do your own research, I rarely use Windows nowadays and therefore I will not provide any support for it.
+On Windows, it should be possible by creating a service via [NSSM](https://nssm.cc/). For other operating systems, please do your own research.
 
 ## Known issues
 
